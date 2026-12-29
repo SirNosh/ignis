@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ignis — Configuration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #110d0a;
+      --bg-1: #171310;
+      --bg-2: #1d1813;
+      --bg-3: #252019;
+      --line-faint: #221d18;
+      --line: #2e271f;
+      --line-strong: #3d3428;
+      --ink: #ece5d1;
+      --ink-dim: #a69881;
+      --ink-mute: #6b5f4e;
+      --ink-faint: #3f382f;
+      --ember: #e8521c;
+      --ember-glow: #ff7e3f;
+      --brass: #c5a862;
+      --danger: #d85a47;
+      --serif: 'Fraunces', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      font-family: var(--serif);
+      color: var(--ink);
+      background: var(--bg-0);
+      font-variation-settings: 'opsz' 16, 'SOFT' 40;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse 60% 40% at 90% 0%, rgba(232,82,28,0.08), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 10% 100%, rgba(123,164,167,0.04), transparent 60%),
+        var(--bg-0);
+      padding: 56px 20px 80px;
+    }
+
+    .bg-grain, .bg-contours {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .bg-grain {
+      opacity: 0.045; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.85'/></svg>");
+    }
+    .bg-contours {
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='620' height='620' viewBox='0 0 620 620'><g fill='none' stroke='%23c5a862' stroke-width='0.7'><ellipse cx='160' cy='210' rx='125' ry='84' transform='rotate(-14 160 210)'/><ellipse cx='162' cy='212' rx='98' ry='64' transform='rotate(-14 162 212)'/><ellipse cx='164' cy='214' rx='72' ry='46' transform='rotate(-14 164 214)'/><ellipse cx='166' cy='216' rx='47' ry='29' transform='rotate(-14 166 216)'/><ellipse cx='460' cy='445' rx='150' ry='102' transform='rotate(22 460 445)'/><ellipse cx='462' cy='443' rx='118' ry='80' transform='rotate(22 462 443)'/><ellipse cx='464' cy='440' rx='88' ry='60' transform='rotate(22 464 440)'/><ellipse cx='466' cy='438' rx='58' ry='39' transform='rotate(22 466 438)'/><path d='M0 350 Q 140 315 280 340 T 620 335'/><path d='M0 372 Q 150 342 300 362 T 620 358'/><path d='M0 395 Q 160 365 320 385 T 620 382'/></g></svg>");
+      background-size: 620px 620px;
+    }
+
+    .wrap { max-width: 620px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .reg {
+      position: fixed;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      z-index: 3;
+      user-select: none;
+    }
+    .reg.tl { top: 10px; left: 14px; }
+    .reg.tr { top: 10px; right: 14px; }
+    .reg.bl { bottom: 10px; left: 14px; }
+    .reg.br { bottom: 10px; right: 14px; }
+
+    /* ---------- Masthead ---------- */
+
+    header {
+      margin-bottom: 56px;
+      animation: fadeDown 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 10px;
+    }
+    .eyebrow .sep { color: var(--ink-faint); margin: 0 10px; }
+
+    h1.masthead {
+      font-family: var(--serif);
+      font-size: clamp(44px, 7vw, 68px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 420;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    h1.masthead em {
+      font-style: italic;
+      color: var(--brass);
+      font-variation-settings: 'opsz' 144, 'SOFT' 100, 'wght' 400;
+    }
+
+    .lede {
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-dim);
+      max-width: 52ch;
+      font-variation-settings: 'opsz' 15, 'SOFT' 50;
+    }
+
+    .masthead-rule {
+      height: 1px; width: 100%;
+      background: linear-gradient(to right, var(--line-strong) 0%, var(--line-strong) 60%, transparent 100%);
+      margin: 28px 0 0;
+      animation: ruleDraw 0.9s cubic-bezier(0.2, 0.8, 0.25, 1) 0.3s both;
+      transform-origin: left;
+    }
+
+    /* ---------- Form ---------- */
+
+    form {
+      display: flex; flex-direction: column; gap: 44px;
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) 0.15s both;
+    }
+
+    .field { position: relative; }
+
+    .field-header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--ember);
+      font-weight: 500;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .field-label {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      font-variation-settings: 'opsz' 36, 'SOFT' 60, 'wght' 450;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-mute);
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      margin-top: 10px;
+    }
+    .field-hint code {
+      color: var(--brass);
+      background: rgba(197,168,98,0.08);
+      padding: 1px 5px;
+      border-radius: 2px;
+      font-size: 10px;
+    }
+    .field-hint a { color: var(--ember); text-decoration: underline; text-underline-offset: 2px; }
+
+    .input-shell {
+      position: relative;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      transition: border-color 200ms, background 200ms, box-shadow 200ms;
+    }
+    .input-shell:focus-within {
+      border-color: var(--ember);
+      background: var(--bg-2);
+      box-shadow: 0 0 0 3px rgba(232,82,28,0.08);
+    }
+
+    .input-shell input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: none;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .input-shell input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .input-shell .corners {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--ink-faint);
+      pointer-events: none;
+    }
+    .input-shell .corners.tl { top: 3px; left: 5px; }
+    .input-shell .corners.br { bottom: 3px; right: 5px; }
+
+    /* ---------- Save row ---------- */
+
+    .save-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      margin-top: 8px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-faint);
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) 0.25s both;
+    }
+
+    #status {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: flex; align-items: center; gap: 6px;
+      min-height: 10px;
+      opacity: 0;
+      transition: opacity 200ms;
+    }
+    #status.show { opacity: 1; }
+    #status::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--brass);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--brass);
+    }
+
+    #save {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      border: 1px solid var(--ember);
+      color: var(--ember);
+      padding: 11px 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 200ms, color 200ms, box-shadow 200ms;
+    }
+    #save:hover {
+      background: var(--ember);
+      color: var(--bg-0);
+      box-shadow: 0 0 20px rgba(232,82,28,0.3);
+    }
+    #save:hover .arrow { transform: translateX(3px); }
+    #save .arrow {
+      font-family: var(--serif);
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 200ms;
+    }
+
+    /* ---------- Footer spec ---------- */
+
+    .spec-line {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-faint);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .spec-line strong { color: var(--ink-mute); font-weight: 500; }
+
+    /* ---------- Animations ---------- */
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ruleDraw {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001s !important;
+        transition-duration: 0.001s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <div class="bg-contours" aria-hidden="true"></div>
+
+  <span class="reg tl" aria-hidden="true">+</span>
+  <span class="reg tr" aria-hidden="true">+</span>
+  <span class="reg bl" aria-hidden="true">+</span>
+  <span class="reg br" aria-hidden="true">+</span>
+
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Ignis <span class="sep">/</span> Configuration</div>
+      <h1 class="masthead">Connect <em>the&nbsp;console</em> to a model.</h1>
+      <p class="lede">
+        The agent routes your chat through any OpenRouter-compatible model that supports
+        tool calling. The key and model slug are stored locally in <code style="font-family:var(--mono);color:var(--brass);background:rgba(197,168,98,0.08);padding:1px 5px;border-radius:2px;font-size:13px;">chrome.storage.local</code> and not synced across devices. The key is sent only to OpenRouter.
+      </p>
+      <div class="masthead-rule"></div>
+    </header>
+
+    <form id="form" autocomplete="off" onsubmit="return false;">
+      <div class="field">
+        <div class="field-header">
+          <div class="field-num">01</div>
+          <label for="apiKey" class="field-label">OpenRouter API key</label>
+        </div>
+        <div class="input-shell">
+          <span class="corners tl" aria-hidden="true">┐</span>
+          <span class="corners br" aria-hidden="true">┘</span>
+          <input type="password" id="apiKey" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field-hint">
+          Provision one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.
+          Requests are billed against your OpenRouter account.
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <div class="field-num">02</div>
+          <label for="model" class="field-label">Model slug</label>
+        </div>
+        <div class="input-shell">
+          <span class="corners tl" aria-hidden="true">┐</span>
+          <span class="corners br" aria-hidden="true">┘</span>
+          <input type="text" id="model" placeholder="anthropic/claude-sonnet-4.5" spellcheck="false">
+        </div>
+        <div class="field-hint">
+          Any OpenRouter slug — e.g. <code>z-ai/glm-5.1</code>, <code>google/gemma-4-26b-a4b-it:free</code>, <code>openai/gpt-5</code>.
+          Must support function calling; non-tool-use models will produce chat output but fail to generate plans.
+        </div>
+      </div>
+
+      <div class="save-row">
+        <span id="status" role="status" aria-live="polite"></span>
+        <button id="save" type="button">
+          <span>Commit</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="spec-line">
+      <span><strong>Lat 0.0000°</strong> · <strong>Lon 0.0000°</strong></span>
+      <span>EPSG:5070 · NAD83 Albers</span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
